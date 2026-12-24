@@ -1,4 +1,5 @@
 "use client";
+import { REVEAL_ROOT_MARGIN } from "@/data/motion";
 import { useEffect, useRef, useState } from "react";
 
 const DURATION = 900;
@@ -48,12 +49,15 @@ const MeasureLine = ({
 		} else if (line.getBoundingClientRect().top > innerHeight) {
 			setDrawn(false);
 			// Observa o pai porque a linha recolhida (scaleX 0) não tem área para cruzar a tela.
-			intersection = new IntersectionObserver(([entry]) => {
-				if (!entry.isIntersecting) return;
-				intersection?.disconnect();
-				setDrawn(true);
-				count();
-			});
+			intersection = new IntersectionObserver(
+				([entry]) => {
+					if (!entry.isIntersecting) return;
+					intersection?.disconnect();
+					setDrawn(true);
+					count();
+				},
+				{ rootMargin: REVEAL_ROOT_MARGIN },
+			);
 			intersection.observe(line.parentElement as HTMLElement);
 		}
 		resize.observe(line);

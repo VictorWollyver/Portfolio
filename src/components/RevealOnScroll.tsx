@@ -1,4 +1,5 @@
 "use client";
+import { REVEAL_ROOT_MARGIN } from "@/data/motion";
 import { useEffect } from "react";
 
 // O estado escondido é aplicado aqui, e não no CSS, para que o conteúdo apareça
@@ -16,7 +17,7 @@ const RevealOnScroll = () => {
 					observer.unobserve(target);
 				}
 			},
-			{ rootMargin: "0px 0px -8% 0px" },
+			{ rootMargin: REVEAL_ROOT_MARGIN },
 		);
 
 		for (const element of document.querySelectorAll("[data-reveal]")) {
