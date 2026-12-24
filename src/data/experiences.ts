@@ -27,12 +27,12 @@ export const experiences: Experience[] = [
 			{
 				icon: "barcode",
 				title: "Emissão de boletos",
-				text: "Integração bancária para emitir boletos pelo ERP, com a TecnoSpeed.",
+				text: "Integração bancária para emitir boletos direto pelo ERP.",
 			},
 			{
 				icon: "bank",
 				title: "Open Finance",
-				text: "Integração do ERP com contas bancárias via Open Finance.",
+				text: "Conexão das contas bancárias com o ERP via Open Finance.",
 			},
 			{
 				icon: "mail",
