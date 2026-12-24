@@ -33,24 +33,24 @@ export const experiences: Experience[] = [
 				text: "Conexão das contas bancárias com o ERP via Open Finance.",
 			},
 			{
-				icon: "mail",
-				title: "E-mail dentro do ERP",
-				text: "Cada usuário configura o próprio e-mail e envia pela plataforma, com registro auditável. Feito com Amazon SES.",
-			},
-			{
 				icon: "ledger",
 				title: "Financeiro e contábil",
 				text: "Novas funcionalidades nos módulos centrais do sistema.",
 			},
 			{
-				icon: "server",
-				title: "AWS",
-				text: "Uso de serviços da AWS no dia a dia do produto.",
+				icon: "spark",
+				title: "IA no dia a dia",
+				text: "Criação de agentes e servidores MCP, e uso de IA em todo o fluxo de desenvolvimento.",
 			},
 			{
 				icon: "flow",
 				title: "Automação",
 				text: "Fluxos automatizados com n8n.",
+			},
+			{
+				icon: "server",
+				title: "Serviços AWS",
+				text: "Integração com serviços da AWS, como o Amazon SES para envio de e-mails.",
 			},
 		],
 	},

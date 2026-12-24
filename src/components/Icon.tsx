@@ -42,6 +42,9 @@ const paths = {
 			<path d="M4 9h16M10 9v11" />
 		</>
 	),
+	spark: (
+		<path d="M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4" />
+	),
 	check: <path d="M5 12l5 5L20 7" />,
 	alert: (
 		<>

@@ -59,6 +59,7 @@ const structuredData = {
 					"Desenvolvimento web",
 					"Sistemas ERP",
 					"Open Finance",
+					"Inteligência artificial",
 					"AWS",
 					"n8n",
 					"React",
