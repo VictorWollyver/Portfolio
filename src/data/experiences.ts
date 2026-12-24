@@ -39,8 +39,8 @@ export const experiences: Experience[] = [
 			},
 			{
 				icon: "spark",
-				title: "IA no dia a dia",
-				text: "Criação de agentes e servidores MCP, e uso de IA no desenvolvimento.",
+				title: "IA",
+				text: "Uso de agentes, MCPs e ferramentas de IA no dia a dia.",
 			},
 			{
 				icon: "flow",
@@ -49,8 +49,8 @@ export const experiences: Experience[] = [
 			},
 			{
 				icon: "server",
-				title: "Serviços AWS",
-				text: "Integração com serviços da AWS, como o Amazon SES para envio de e-mails.",
+				title: "AWS",
+				text: "Uso de serviços da AWS no dia a dia do produto.",
 			},
 		],
 	},
