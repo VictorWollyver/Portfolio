@@ -40,7 +40,7 @@ export const experiences: Experience[] = [
 			{
 				icon: "spark",
 				title: "IA no dia a dia",
-				text: "Criação de agentes e servidores MCP, e uso de IA em todo o fluxo de desenvolvimento.",
+				text: "Criação de agentes e servidores MCP, e uso de IA no desenvolvimento.",
 			},
 			{
 				icon: "flow",
