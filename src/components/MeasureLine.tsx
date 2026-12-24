@@ -3,8 +3,6 @@ import { useEffect, useRef, useState } from "react";
 
 const DURATION = 900;
 
-/* Linha de medida: anota a própria largura, em pixels reais.
-   onLoad: desenha ao abrir a página. Sem ele, desenha ao entrar na tela. */
 const MeasureLine = ({
 	label,
 	onLoad = false,
@@ -23,7 +21,6 @@ const MeasureLine = ({
 		let frame = 0;
 		let counting = false;
 
-		// O número acompanha o desenho da linha e termina na medida real.
 		const count = () => {
 			counting = true;
 			const start = performance.now();
@@ -50,7 +47,7 @@ const MeasureLine = ({
 			count();
 		} else if (line.getBoundingClientRect().top > innerHeight) {
 			setDrawn(false);
-			// Observa o pai: a linha recolhida (scaleX 0) não tem área.
+			// Observa o pai porque a linha recolhida (scaleX 0) não tem área para cruzar a tela.
 			intersection = new IntersectionObserver(([entry]) => {
 				if (!entry.isIntersecting) return;
 				intersection?.disconnect();

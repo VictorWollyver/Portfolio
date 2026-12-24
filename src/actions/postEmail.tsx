@@ -20,7 +20,7 @@ const SEND_ERROR =
 	"Não foi possível enviar a mensagem agora. Tente de novo ou escreva direto para o meu e-mail.";
 
 export async function postEmail(formData: FormData) {
-	// Campo invisível para pessoas: se veio preenchido, foi um robô.
+	// Só um robô preenche este campo. Responder sucesso evita que ele tente de outra forma.
 	if (formData.get("website")) {
 		return { ok: true, message: "Mensagem enviada." };
 	}

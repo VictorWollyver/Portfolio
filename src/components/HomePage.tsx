@@ -1,5 +1,4 @@
 import { RESUME_URL } from "@/data/site";
-import type { CSSProperties } from "react";
 import Eyebrow from "./Eyebrow";
 import Icon from "./Icon";
 import MeasureLine from "./MeasureLine";
@@ -10,13 +9,12 @@ const stats = [
 	{ value: "12+", unit: "", text: "certificações na área" },
 ];
 
-const order = (i: number) => ({ "--i": i }) as CSSProperties;
-
 const HomeSection = () => {
 	return (
 		<section className="container-ds flex flex-col gap-10 pt-12 pb-16 md:gap-14 md:py-24">
-			<h1
-				aria-label="Victor Wollyver, desenvolvedor full stack"
+			<h1 className="sr-only">Victor Wollyver, desenvolvedor full stack</h1>
+			<div
+				aria-hidden="true"
 				className="flex flex-col gap-2 font-display text-[clamp(40px,12.8vw,148px)] font-medium uppercase leading-[0.95] tracking-[0.01em]"
 			>
 				<span className="flex items-center gap-3 md:gap-8">
@@ -27,12 +25,9 @@ const HomeSection = () => {
 					<MeasureLine label="Full stack" onLoad alignEnd />
 					Wollyver
 				</span>
-			</h1>
+			</div>
 
-			<div
-				className="rise flex flex-wrap items-end justify-between gap-x-12 gap-y-8"
-				style={order(1)}
-			>
+			<div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
 				<p className="max-w-[600px] font-display text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-balance md:text-4xl">
 					Solucionando problemas da vida real através da{" "}
 					<span className="text-primary-text">tecnologia</span>.
@@ -56,7 +51,6 @@ const HomeSection = () => {
 
 			<div
 				className="rise grid grid-cols-2 gap-x-6 border-y border-line-strong py-2 lg:grid-cols-4 lg:gap-x-0 lg:py-0"
-				style={order(2)}
 			>
 				{stats.map(({ value, unit, text }) => (
 					<div

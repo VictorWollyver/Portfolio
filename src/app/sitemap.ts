@@ -1,12 +1,6 @@
+import { SITE_URL } from "@/data/site";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	return [
-		{
-			url: "https://wollyver.com.br",
-			lastModified: new Date(),
-			changeFrequency: "monthly",
-			priority: 1,
-		},
-	];
+	return [{ url: SITE_URL, lastModified: new Date() }];
 }

@@ -5,53 +5,79 @@ import Header from "@/components/Header";
 import HomeSection from "@/components/HomePage";
 import ProjectsPage from "@/components/ProjectsPage";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import {
+	GITHUB_URL,
+	LINKEDIN_URL,
+	SITE_DESCRIPTION,
+	SITE_NAME,
+	SITE_TITLE,
+	SITE_URL,
+} from "@/data/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-	title: "Victor Wollyver - Portfolio",
-	description:
-		"Victor Wollyver, desenvolvedor full stack. Sistemas ERP, integrações bancárias e aplicações web.",
-	keywords: [
-		"Victor Wollyver",
-		"Portfolio",
-		"Desenvolvedor Frontend",
-		"Desenvolvedor Web",
-		"Programador",
-		"JavaScript",
-		"React",
-		"Next.js",
-		"HTML",
-		"CSS",
-		"Tailwind CSS",
-		"JavaScript Developer",
-		"Frontend Developer",
-		"Web Developer",
-	],
-	authors: [
-		{ name: "Victor Wollyver", url: "https://www.linkedin.com/in/victorwollyver" },
-	],
+	title: SITE_TITLE,
+	description: SITE_DESCRIPTION,
+	alternates: { canonical: "/" },
+	authors: [{ name: SITE_NAME, url: SITE_URL }],
 	openGraph: {
-		url: "https://wollyver.com.br",
+		url: "/",
 		type: "website",
-		title: "Victor Wollyver - Portfolio",
-		description:
-			"Victor Wollyver, desenvolvedor full stack. Sistemas ERP, integrações bancárias e aplicações web.",
-		siteName: "Victor Wollyver - Portfolio",
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
+		siteName: SITE_NAME,
 		locale: "pt_BR",
-		images: [
-			{
-				url: "/assets/OG-image.jpg",
-				width: 1584,
-				height: 396,
-				alt: "Victor Wollyver - Portfolio",
-			},
-		],
 	},
+	twitter: { card: "summary_large_image" },
+};
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebSite",
+			"@id": `${SITE_URL}/#website`,
+			url: SITE_URL,
+			name: SITE_NAME,
+			inLanguage: "pt-BR",
+		},
+		{
+			"@type": "ProfilePage",
+			"@id": `${SITE_URL}/#page`,
+			url: SITE_URL,
+			name: SITE_TITLE,
+			inLanguage: "pt-BR",
+			isPartOf: { "@id": `${SITE_URL}/#website` },
+			mainEntity: {
+				"@type": "Person",
+				"@id": `${SITE_URL}/#person`,
+				name: SITE_NAME,
+				url: SITE_URL,
+				jobTitle: "Desenvolvedor Full Stack",
+				worksFor: { "@type": "Organization", name: "Octalink Tecnologia" },
+				knowsAbout: [
+					"Desenvolvimento web",
+					"Sistemas ERP",
+					"Open Finance",
+					"AWS",
+					"n8n",
+					"React",
+					"Next.js",
+					"Node.js",
+				],
+				sameAs: [LINKEDIN_URL, GITHUB_URL],
+			},
+		},
+	],
 };
 
 const PortfolioPage = () => {
 	return (
 		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+			/>
 			<Header />
 			<main>
 				<HomeSection />

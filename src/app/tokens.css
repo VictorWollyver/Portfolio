@@ -1,8 +1,4 @@
-/* Tokens do Design System Wollyver, só com o que o portfólio usa.
-   Os componentes leem apenas a camada 2 (papéis), nunca um hex direto. */
-
 :root {
-  /* Camada 1 — valores base */
   --n-0: #FBFAF6;
   --n-50: #F4F1EA;
   --n-100: #E7E7D6;
@@ -49,8 +45,6 @@
   --container: 1216px;
   --target: 44px;
 }
-
-/* Camada 2: papéis por tema. Vale na tag html ou em qualquer bloco. */
 [data-theme="light"] {
   color-scheme: light;
   --bg: var(--n-50);

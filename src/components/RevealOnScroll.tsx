@@ -1,8 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
-/* Esconde só o que ainda está abaixo da tela e mostra ao chegar lá.
-   Marque um elemento com data-reveal; --i define a ordem na sequência. */
+// O estado escondido é aplicado aqui, e não no CSS, para que o conteúdo apareça
+// mesmo sem JavaScript.
 const RevealOnScroll = () => {
 	useEffect(() => {
 		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -10,7 +10,7 @@ const RevealOnScroll = () => {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				for (const { isIntersecting, boundingClientRect, target } of entries) {
-					// Também mostra o que já ficou para trás em um salto de âncora.
+					// Um salto de âncora pula elementos sem cruzá-los; sem isso, ficariam invisíveis.
 					if (!isIntersecting && boundingClientRect.top > 0) continue;
 					target.setAttribute("data-reveal", "shown");
 					observer.unobserve(target);

@@ -76,7 +76,7 @@ const PostEmailForm = () => {
 				/>
 			</div>
 
-			{/* Armadilha para robôs: fora da tela e fora da navegação. */}
+			{/* Armadilha para robôs. Fica fora da tela, e não com display: none, porque muitos ignoram campos ocultos assim. */}
 			<div aria-hidden="true" className="absolute -left-[9999px]">
 				<label htmlFor="website">Não preencha</label>
 				<input

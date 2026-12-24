@@ -3,7 +3,6 @@ import Eyebrow from "./Eyebrow";
 import Icon from "./Icon";
 import SectionTitle from "./SectionTitle";
 
-/* A experiência atual fica em um card claro; as anteriores, no tema da página. */
 const ExperienceCard = ({
 	experience: { company, role, period, description, path, highlights },
 	isCurrent,

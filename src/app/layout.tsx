@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { SITE_URL } from "@/data/site";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Inter, JetBrains_Mono, Literata } from "next/font/google";
 
@@ -19,7 +20,11 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://wollyver.com.br"),
+	metadataBase: new URL(SITE_URL),
+};
+
+export const viewport: Viewport = {
+	themeColor: "#1e1e1d",
 };
 
 export default function RootLayout({

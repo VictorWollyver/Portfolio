@@ -1,4 +1,4 @@
-/* Nome em Literata com o ponto quadrado desenhado (0,17 da fonte). */
+// O ponto é desenhado porque o da Literata é redondo, e o da marca é quadrado.
 const Wordmark = ({ children }: { children: string }) => (
 	<span className="inline-flex items-baseline font-display text-[28px] font-semibold leading-none tracking-[-0.02em]">
 		{children}

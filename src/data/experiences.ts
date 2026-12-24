@@ -5,12 +5,10 @@ export type Experience = {
 	role: string;
 	period: string;
 	description: string;
-	/* Promoções dentro da empresa, da mais antiga para a atual. */
 	path?: { role: string; since: string }[];
 	highlights: { icon: IconName; title: string; text: string }[];
 };
 
-/* Da mais recente para a mais antiga. */
 export const experiences: Experience[] = [
 	{
 		company: "Octalink Tecnologia",

@@ -3,7 +3,6 @@ export type Project = {
 	type: string;
 	description: string;
 	technologies: string[];
-	/* Sem link, a linha aparece sem seta e não é clicável. */
 	url?: string;
 };
 
