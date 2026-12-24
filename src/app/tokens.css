@@ -1,0 +1,91 @@
+/* Tokens do Design System Wollyver, só com o que o portfólio usa.
+   Os componentes leem apenas a camada 2 (papéis), nunca um hex direto. */
+
+:root {
+  /* Camada 1 — valores base */
+  --n-0: #FBFAF6;
+  --n-50: #F4F1EA;
+  --n-100: #E7E7D6;
+  --n-200: #D6D1C3;
+  --n-300: #AEAC92;
+  --n-350: #9C9A83;
+  --n-400: #8A8673;
+  --n-500: #6B665A;
+  --n-600: #4A463C;
+  --n-700: #2C2C2A;
+  --n-800: #1E1E1D;
+  --n-900: #16140F;
+  --orange-50: #FEEFE1;
+  --orange-100: #FEDEC2;
+  --orange-200: #FEC48F;
+  --orange-300: #FFB167;
+  --orange-400: #FC971B;
+  --orange-500: #C87508;
+  --orange-600: #975702;
+  --orange-700: #7C4703;
+  --orange-800: #5E3401;
+  --orange-900: #3E2100;
+  --green-50: #E1F9E5;
+  --green-100: #C9F1D0;
+  --green-200: #A7E2B2;
+  --green-300: #89DA9B;
+  --green-400: #64CF80;
+  --green-500: #36A558;
+  --green-600: #047E39;
+  --green-700: #02672D;
+  --green-800: #024E20;
+  --green-900: #013313;
+  --red-50: #FFEDEB;
+  --red-100: #FEDBD6;
+  --red-200: #FEBFB7;
+  --red-300: #FEABA1;
+  --red-400: #FE9185;
+  --red-500: #E95048;
+  --red-600: #BE2323;
+  --red-700: #9F1417;
+  --red-800: #7A0B0E;
+  --red-900: #510708;
+  --radius: 2px;
+  --container: 1216px;
+  --target: 44px;
+}
+
+/* Camada 2: papéis por tema. Vale na tag html ou em qualquer bloco. */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--n-50);
+  --surface: var(--n-0);
+  --surface-2: var(--n-100);
+  --text: var(--n-900);
+  --text-muted: var(--n-600);
+  --text-subtle: var(--n-500);
+  --border: var(--n-200);
+  --border-strong: var(--n-400);
+  --success: var(--green-700);
+  --danger: var(--red-700);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--n-800);
+  --surface: var(--n-700);
+  --surface-2: var(--n-900);
+  --text: var(--n-100);
+  --text-muted: var(--n-300);
+  --text-subtle: var(--n-350);
+  --border: var(--n-600);
+  --border-strong: var(--n-400);
+  --success: var(--green-300);
+  --danger: var(--red-300);
+}
+[data-site="portfolio"][data-theme="light"] {
+  --primary: var(--orange-600);
+  --primary-hover: var(--orange-700);
+  --on-primary: var(--n-0);
+  --primary-text: var(--orange-600);
+}
+[data-site="portfolio"][data-theme="dark"] {
+  --primary: var(--orange-400);
+  --primary-hover: var(--orange-300);
+  --on-primary: var(--n-900);
+  --primary-text: var(--orange-400);
+}

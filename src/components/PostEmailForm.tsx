@@ -1,114 +1,114 @@
 "use client";
 import { postEmail } from "@/actions/postEmail";
-import React from "react";
-import { set } from "zod/v4";
-import { ca, th } from "zod/v4/locales";
+import { type FormEvent, useState } from "react";
+import Icon from "./Icon";
 
 const PostEmailForm = () => {
-	const [isLoading, setIsLoading] = React.useState(false);
-	const [errorMessage, setErrorMessage] = React.useState("");
-	const [successMessage, setSuccessMessage] = React.useState("");
+	const [isLoading, setIsLoading] = useState(false);
+	const [result, setResult] = useState<{ ok: boolean; message: string }>();
 
-	const [name, setName] = React.useState("");
-	const [email, setEmail] = React.useState("");
-	const [message, setMessage] = React.useState("");
-
-	async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
+		if (isLoading) return;
+		const form = event.currentTarget;
+		setIsLoading(true);
+		setResult(undefined);
 		try {
-			setIsLoading(true);
-			const { ok, message } = await postEmail(
-				new FormData(event.currentTarget),
-			);
-			if (!ok) {
-				throw new Error(message);
-			}
-			setErrorMessage("");
-			setSuccessMessage("E-mail enviado com sucesso!");
-			setName("");
-			setEmail("");
-			setMessage("");
-		} catch (error) {
-			setSuccessMessage("");
-			if (error instanceof Error) {
-				return setErrorMessage(error.message);
-			}
-			setErrorMessage(
-				"Ocorreu um erro ao enviar o e-mail. Tente novamente mais tarde.",
-			);
+			const response = await postEmail(new FormData(form));
+			setResult(response);
+			if (response.ok) form.reset();
+		} catch {
+			setResult({
+				ok: false,
+				message: "Sem conexão com o servidor. Tente de novo em instantes.",
+			});
 		} finally {
 			setIsLoading(false);
 		}
 	}
 
 	return (
-		<form onSubmit={handleSubmit}>
-			<div>
-				<label htmlFor="name" className="text-[16px] text-off-white font-bold">
-					NOME
+		<form
+			onSubmit={handleSubmit}
+			data-reveal=""
+			className="flex flex-col gap-5 rounded-ds border border-line bg-surface p-5 md:p-8"
+		>
+			<div className="flex flex-col gap-2">
+				<label htmlFor="name" className="label text-muted">
+					Nome
 				</label>
 				<input
-					className="bg-off-white w-full py-1 px-2 outline-0 font-literata mt-1"
-					type="text"
+					id="name"
 					name="name"
-					value={name}
-					onChange={(e) => setName(e.target.value)}
+					type="text"
+					autoComplete="name"
+					maxLength={100}
 					required
+					className="field"
 				/>
 			</div>
 
-			<div className="mt-3">
-				<label htmlFor="email" className="text-[16px] text-off-white font-bold">
-					E-MAIL
+			<div className="flex flex-col gap-2">
+				<label htmlFor="email" className="label text-muted">
+					E-mail
 				</label>
 				<input
-					className="bg-off-white w-full py-1 px-2 outline-0 font-literata mt-1"
-					type="email"
+					id="email"
 					name="email"
-					value={email}
-					onChange={(e) => setEmail(e.target.value)}
+					type="email"
+					autoComplete="email"
 					required
+					className="field"
 				/>
 			</div>
 
-			<div className="mt-3">
-				<label
-					htmlFor="message"
-					className="text-[16px] text-off-white font-bold"
-				>
-					MENSAGEM
+			<div className="flex flex-col gap-2">
+				<label htmlFor="message" className="label text-muted">
+					Mensagem
 				</label>
 				<textarea
-					className="bg-off-white w-full h-32 py-1 px-2 outline-0 font-literata mt-1"
+					id="message"
 					name="message"
+					rows={5}
 					maxLength={500}
-					value={message}
-					onChange={(e) => setMessage(e.target.value)}
 					required
+					className="field min-h-[140px] resize-y"
 				/>
 			</div>
 
-			{isLoading && (
-				<button
-					type="button"
-					className="bg-primary text-off-white font-bold py-2 px-12 mt-5 cursor-not-allowed brightness-75"
-				>
-					ENVIANDO...
-				</button>
-			)}
+			{/* Armadilha para robôs: fora da tela e fora da navegação. */}
+			<div aria-hidden="true" className="absolute -left-[9999px]">
+				<label htmlFor="website">Não preencha</label>
+				<input
+					id="website"
+					name="website"
+					type="text"
+					tabIndex={-1}
+					autoComplete="off"
+				/>
+			</div>
 
-			{!isLoading && (
-				<button
-					type="submit"
-					className="bg-primary text-off-white font-bold py-2 px-12 mt-5 cursor-pointer"
-				>
-					ENVIAR
-				</button>
-			)}
-			{errorMessage && <p className="text-red-500 mt-3">{errorMessage}</p>}
-			{successMessage && (
-				<p className="text-green-500 mt-3">{successMessage}</p>
-			)}
+			<button
+				type="submit"
+				disabled={isLoading}
+				className="btn btn-primary self-start"
+			>
+				{isLoading ? "Enviando..." : "Enviar mensagem"}
+				<Icon name="arrow" />
+			</button>
+
+			<div role="status">
+				{result && (
+					<p
+						className={`flex gap-2 ${result.ok ? "text-success" : "text-danger"}`}
+					>
+						<span className="pt-0.5">
+							<Icon name={result.ok ? "check" : "alert"} />
+						</span>
+						{result.message}
+					</p>
+				)}
+			</div>
 		</form>
 	);
 };

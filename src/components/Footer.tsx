@@ -1,35 +1,35 @@
-import React from "react";
+import { GITHUB_URL, LINKEDIN_URL } from "@/data/site";
+import Wordmark from "./Wordmark";
 
 const Footer = () => {
 	return (
-		<section className="py-20">
-			<div className="container mx-auto px-4">
-				<div className="w-full bg-off-white h-[300px] px-15 flex items-center ">
-					<p className="text-background font-semibold text-1xl lg:text-2xl ">
-						Estou disponível para trabalhos, entre em <br /> contato comigo para
-						conversarmos.
-					</p>
+		<footer
+			data-site="portfolio"
+			data-theme="dark"
+			className="bg-surface-2 text-ink"
+		>
+			<div className="container-ds flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8">
+				<div className="flex items-center gap-4">
+					<Wordmark>VW</Wordmark>
+					<span aria-hidden="true" className="h-6 w-px bg-line-strong" />
+					<span className="label text-muted">Portfólio</span>
 				</div>
-				<div className="flex justify-between items-center mt-10">
-					<p className="text-[16px] text-foreground">Victor Wollyver</p>
-
-					<div className="flex gap-6">
-						<a
-							href="https://linkedin.com/in/victorwollyver"
-							className="text-[16px] text-foreground"
-						>
-							LinkedIn
-						</a>
-						<a
-							href="https://github.com/VictorWollyver"
-							className="text-[16px] text-foreground"
-						>
-							GitHub
-						</a>
-					</div>
-				</div>
+				<nav aria-label="Rodapé" className="flex gap-6">
+					<a
+						href={LINKEDIN_URL}
+						className="label flex min-h-11 items-center text-muted transition-colors duration-150 hover:text-ink"
+					>
+						LinkedIn
+					</a>
+					<a
+						href={GITHUB_URL}
+						className="label flex min-h-11 items-center text-muted transition-colors duration-150 hover:text-ink"
+					>
+						GitHub
+					</a>
+				</nav>
 			</div>
-		</section>
+		</footer>
 	);
 };
 

@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Literata, Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Literata } from "next/font/google";
 
 const literata = Literata({
 	subsets: ["latin"],
-	weight: ["200", "400", "600", "700"],
-	style: ["normal"],
+	axes: ["opsz"],
 	variable: "--font-literata",
 });
 
-const poppins = Poppins({
+const inter = Inter({
 	subsets: ["latin"],
-	weight: ["200", "400"],
-	style: ["normal"],
-	variable: "--font-poppins",
+	variable: "--font-inter",
+});
+
+const jetbrains = JetBrains_Mono({
+	subsets: ["latin"],
+	variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
-	title: "Victor Wollyver - Portfolio",
-	description: "Portfolio do Victor Wollyver",
+	metadataBase: new URL("https://wollyver.com.br"),
 };
 
 export default function RootLayout({
@@ -27,10 +28,13 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="pt-BR" className="scroll-smooth">
-			<body className={`antialiased ${literata.variable} ${poppins.variable}`}>
-				{children}
-			</body>
+		<html
+			lang="pt-BR"
+			data-site="portfolio"
+			data-theme="dark"
+			className={`${literata.variable} ${inter.variable} ${jetbrains.variable}`}
+		>
+			<body className="antialiased">{children}</body>
 		</html>
 	);
 }

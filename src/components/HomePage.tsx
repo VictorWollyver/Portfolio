@@ -1,100 +1,82 @@
-import Image from "next/image";
-import React from "react";
-import TitleDetail from "./TitleDetail";
-import CountNumberEffect from "./CountNumberEffect";
+import { RESUME_URL } from "@/data/site";
+import type { CSSProperties } from "react";
+import Eyebrow from "./Eyebrow";
+import Icon from "./Icon";
+import MeasureLine from "./MeasureLine";
+
+const stats = [
+	{ value: "3+", unit: "anos", text: "de experiência profissional" },
+	{ value: "6", unit: "anos", text: "de formação na área" },
+	{ value: "12+", unit: "", text: "certificações na área" },
+];
+
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const HomeSection = () => {
 	return (
-		<section
-			id="home"
-			className="bg-background container mx-auto px-4 mt-8 homepage-size"
-		>
-			<div className="inline-block">
-				<div className="grid grid-cols-[auto_1fr] items-center">
-					<h1 className="text-3xl md:text-7xl lg:text-8xl text-off-white font-semibold tracking-widest">
-						VICTOR
-					</h1>
-					<TitleDetail />
-				</div>
+		<section className="container-ds flex flex-col gap-10 pt-12 pb-16 md:gap-14 md:py-24">
+			<h1
+				aria-label="Victor Wollyver, desenvolvedor full stack"
+				className="flex flex-col gap-2 font-display text-[clamp(40px,12.8vw,148px)] font-medium uppercase leading-[0.95] tracking-[0.01em]"
+			>
+				<span className="flex items-center gap-3 md:gap-8">
+					Victor
+					<MeasureLine label="Desenvolvedor" onLoad />
+				</span>
+				<span className="flex items-center gap-3 md:gap-8">
+					<MeasureLine label="Full stack" onLoad alignEnd />
+					Wollyver
+				</span>
+			</h1>
 
-				<div className="grid grid-cols-[60px_1fr] lg:grid-cols-[144px_1fr] items-center ">
-					<TitleDetail />
-
-					<h1 className="text-3xl md:text-7xl lg:text-8xl text-off-white font-semibold tracking-widest">
-						WOLLYVER
-					</h1>
+			<div
+				className="rise flex flex-wrap items-end justify-between gap-x-12 gap-y-8"
+				style={order(1)}
+			>
+				<p className="max-w-[600px] font-display text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-balance md:text-4xl">
+					Solucionando problemas da vida real através da{" "}
+					<span className="text-primary-text">tecnologia</span>.
+				</p>
+				<div className="flex flex-wrap gap-3">
+					<a href="#experiencia" className="btn btn-primary">
+						Ver experiência
+						<Icon name="arrow" />
+					</a>
+					<a
+						href={RESUME_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="btn"
+					>
+						Ver currículo
+						<Icon name="download" />
+					</a>
 				</div>
 			</div>
 
-			<div className="flex justify-between mt-40 gap-40 flex-wrap">
-				<div>
-					<p className="font-poppins text-foreground text-2xl md:text-3xl lg:text-4xl  font-light">
-						SOLUCIONANDO PROBLEMAS <br /> DA VIDA REAL ATRAVÉS DA <br />
-						<span className="font-semibold text-primary"> TECNOLOGIA</span>
-					</p>
-
-					<a
-						href="/assets/Currículo_Victor_Wollyver.pdf"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="text-off-white bg-primary font-bold py-4 px-12 mt-50 cursor-pointer inline-block text-center"
+			<div
+				className="rise grid grid-cols-2 gap-x-6 border-y border-line-strong py-2 lg:grid-cols-4 lg:gap-x-0 lg:py-0"
+				style={order(2)}
+			>
+				{stats.map(({ value, unit, text }) => (
+					<div
+						key={text}
+						className="flex flex-col gap-1.5 py-4 lg:border-l lg:border-line-strong lg:px-7 lg:py-6 lg:first:border-l-0 lg:first:pl-0"
 					>
-						VER CURRÍCULO
-					</a>
-				</div>
-
-				<div className=" items-center justify-center order-[-2] lg:order-2 hidden md:flex">
-					<div className="relative grid grid-cols-2 gap-y-20 gap-x-10 max-w-4xl">
-						<div className="text-left">
-							<div>
-								<CountNumberEffect number={1.8} mode="decimal" duration={100} />
-								<span className="text-primary text-xl"> anos</span>
-							</div>
-							<p className="text-sm mt-1 text-foreground">
-								De experiência profissional
-								<span className="text-primary">.</span>
-							</p>
-						</div>
-
-						<div className="ml-24">
-							<div>
-								<CountNumberEffect number={6} mode="int" duration={200} />
-
-								<span className="text-primary text-xl"> anos</span>
-							</div>
-							<p className="text-sm mt-1 text-foreground">
-								De formação<span className="text-primary">.</span>
-							</p>
-						</div>
-
-						<div className="absolute left-[45%] top-[30%] text-[#f7931e] text-4xl">
-							<Image
-								src={"/assets/svgs/chart.svg"}
-								alt="chart-svg"
-								width={133}
-								height={133}
-							/>
-						</div>
-
-						<div className="text-left mt-20">
-							<div className="text-3xl font-bold">
-								<span className="text-primary">
-									mais de{" "}
-									<CountNumberEffect number={12} mode="int" duration={100} />
-								</span>
-							</div>
-							<p className="text-sm mt-1 text-foreground">
-								Certificações<span className="text-primary">.</span>
-							</p>
-						</div>
-
-						<div className="">
-							<p className="text-foreground mt-8 ml-15 w-40">
-								Sempre buscando melhorar
-								<span className="text-primary">.</span>
-							</p>
-						</div>
+						<p className="flex items-baseline gap-2">
+							<span className="font-display text-[44px] font-semibold leading-none">
+								{value}
+							</span>
+							{unit && <span className="label text-primary-text">{unit}</span>}
+						</p>
+						<p className="text-[15px] text-muted">{text}</p>
 					</div>
+				))}
+				<div className="flex flex-col justify-center gap-2 py-4 lg:border-l lg:border-line-strong lg:py-6 lg:pl-7">
+					<Eyebrow>Hoje</Eyebrow>
+					<p className="text-[15px] text-muted">
+						Desenvolvedor pleno na Octalink Tecnologia
+					</p>
 				</div>
 			</div>
 		</section>

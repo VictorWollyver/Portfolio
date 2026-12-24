@@ -5,8 +5,7 @@ export default function robots(): MetadataRoute.Robots {
 		rules: {
 			userAgent: "*",
 			allow: ["/"],
-			disallow: ["/search?q=", "/admin/"],
 		},
-		sitemap: ["https://wollyver.com.br"],
+		sitemap: "https://wollyver.com.br/sitemap.xml",
 	};
 }

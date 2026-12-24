@@ -3,15 +3,28 @@
 import { z } from "zod";
 
 const emailSchema = z.object({
-	name: z.string().min(1, "Nome é obrigatório"),
-	email: z.string().email("Email inválido").min(1, "Email é obrigatório"),
+	name: z
+		.string("Nome é obrigatório")
+		.trim()
+		.min(1, "Nome é obrigatório")
+		.max(100, "Nome muito longo"),
+	email: z.email("E-mail inválido").max(254, "E-mail inválido"),
 	message: z
-		.string()
+		.string("Mensagem é obrigatória")
+		.trim()
 		.min(1, "Mensagem é obrigatória")
 		.max(500, "Mensagem muito longa"),
 });
 
+const SEND_ERROR =
+	"Não foi possível enviar a mensagem agora. Tente de novo ou escreva direto para o meu e-mail.";
+
 export async function postEmail(formData: FormData) {
+	// Campo invisível para pessoas: se veio preenchido, foi um robô.
+	if (formData.get("website")) {
+		return { ok: true, message: "Mensagem enviada." };
+	}
+
 	const data = {
 		name: formData.get("name"),
 		email: formData.get("email"),
@@ -41,24 +54,23 @@ export async function postEmail(formData: FormData) {
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify(body),
+				signal: AbortSignal.timeout(10_000),
 			},
 		);
 
 		if (!response.ok) {
-			throw new Error("Erro ao enviar o e-mail");
+			throw new Error(`EmailJS respondeu ${response.status}`);
 		}
 
-		return { ok: true, message: "E-mail enviado com sucesso!" };
+		return { ok: true, message: "Mensagem enviada." };
 	} catch (error) {
 		if (error instanceof z.ZodError) {
 			return {
 				ok: false,
-				message: error.errors[0].message,
+				message: error.issues[0].message,
 			};
 		}
-		if (error instanceof Error) {
-			return { ok: false, message: error.message };
-		}
-		return { ok: false, message: "Erro desconhecido ao enviar o e-mail" };
+		console.error("Falha no envio do formulário de contato:", error);
+		return { ok: false, message: SEND_ERROR };
 	}
 }

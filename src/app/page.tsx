@@ -4,12 +4,13 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HomeSection from "@/components/HomePage";
 import ProjectsPage from "@/components/ProjectsPage";
+import RevealOnScroll from "@/components/RevealOnScroll";
 import type { Metadata } from "next";
-import React from "react";
 
 export const metadata: Metadata = {
 	title: "Victor Wollyver - Portfolio",
-	description: "Portfolio do Victor Wollyver",
+	description:
+		"Victor Wollyver, desenvolvedor full stack. Sistemas ERP, integrações bancárias e aplicações web.",
 	keywords: [
 		"Victor Wollyver",
 		"Portfolio",
@@ -27,15 +28,16 @@ export const metadata: Metadata = {
 		"Web Developer",
 	],
 	authors: [
-		{ name: "Victor Wollyver", url: "www.linkedin.com/in/victorwollyver" },
+		{ name: "Victor Wollyver", url: "https://www.linkedin.com/in/victorwollyver" },
 	],
 	openGraph: {
 		url: "https://wollyver.com.br",
 		type: "website",
 		title: "Victor Wollyver - Portfolio",
-		description: "Portfolio do Victor Wollyver",
+		description:
+			"Victor Wollyver, desenvolvedor full stack. Sistemas ERP, integrações bancárias e aplicações web.",
 		siteName: "Victor Wollyver - Portfolio",
-		locale: "pt-BR",
+		locale: "pt_BR",
 		images: [
 			{
 				url: "/assets/OG-image.jpg",
@@ -51,11 +53,14 @@ const PortfolioPage = () => {
 	return (
 		<>
 			<Header />
-			<HomeSection />
-			<ProjectsPage />
-			<ExperiencesPage />
-			<ContactPage />
+			<main>
+				<HomeSection />
+				<ExperiencesPage />
+				<ProjectsPage />
+				<ContactPage />
+			</main>
 			<Footer />
+			<RevealOnScroll />
 		</>
 	);
 };
